@@ -41,7 +41,7 @@ export const ScreenDoseAction: React.FC<ScreenDoseActionProps> = ({
 
   const handleConfirm = () => {
     if (status === "Taken") {
-      playMedicineTone("gentle_bell");
+      playMedicineTone("take");
     }
     onRecordAction(
       dose.id,

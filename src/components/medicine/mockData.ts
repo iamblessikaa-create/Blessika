@@ -289,8 +289,8 @@ export const INITIAL_DRUG_INTERACTIONS: DrugInteractionModel[] = [
     drugB: "Atorvastatin 10mg",
     riskLevel: "High Risk",
     title: "High Risk: Clarithromycin + Atorvastatin",
-    details: "Clarithromycin inhibits CYP3A4 metabolism of Atorvastatin, substantially increasing statin blood concentrations. This significantly increases the risk of severe myopathy, muscle breakdown (rhabdomyolysis), and acute kidney damage.",
-    recommendation: "Please consult your prescribing doctor immediately before taking these medicines together. Usually Atorvastatin is temporarily withheld during macrolide antibiotic therapy."
+    description: "Clarithromycin inhibits CYP3A4 metabolism of Atorvastatin, substantially increasing statin blood concentrations. This significantly increases the risk of severe myopathy, muscle breakdown (rhabdomyolysis), and acute kidney damage.",
+    actionRequired: "Please consult your prescribing doctor immediately before taking these medicines together. Usually Atorvastatin is temporarily withheld during macrolide antibiotic therapy."
   },
   {
     id: "int-2",
@@ -298,8 +298,8 @@ export const INITIAL_DRUG_INTERACTIONS: DrugInteractionModel[] = [
     drugB: "Alcohol / Contrast Dye",
     riskLevel: "Moderate Risk",
     title: "Moderate Risk: Metformin + Alcohol",
-    details: "Excessive alcohol consumption while on Metformin can elevate the risk of lactic acidosis and cause unpredictable hypoglycemia.",
-    recommendation: "Avoid heavy alcohol ingestion and notify your radiologist if undergoing contrast imaging."
+    description: "Excessive alcohol consumption while on Metformin can elevate the risk of lactic acidosis and cause unpredictable hypoglycemia.",
+    actionRequired: "Avoid heavy alcohol ingestion and notify your radiologist if undergoing contrast imaging."
   },
   {
     id: "int-3",
@@ -307,8 +307,8 @@ export const INITIAL_DRUG_INTERACTIONS: DrugInteractionModel[] = [
     drugB: "Calcium D3 / Iron",
     riskLevel: "Moderate Risk",
     title: "Absorption Interference: Levothyroxine + Calcium",
-    details: "Calcium carbonate and iron supplements bind to Levothyroxine in the gut, reducing thyroid hormone absorption by up to 40%.",
-    recommendation: "Separate doses by at least 4 hours. Take Levothyroxine on waking up and Calcium after lunch."
+    description: "Calcium carbonate and iron supplements bind to Levothyroxine in the gut, reducing thyroid hormone absorption by up to 40%.",
+    actionRequired: "Separate doses by at least 4 hours. Take Levothyroxine on waking up and Calcium after lunch."
   },
   {
     id: "int-4",
@@ -316,8 +316,8 @@ export const INITIAL_DRUG_INTERACTIONS: DrugInteractionModel[] = [
     drugB: "Amoxicillin",
     riskLevel: "Safe",
     title: "Safe Combination: Paracetamol + Amoxicillin",
-    details: "No clinically significant pharmacokinetic interactions known. Safe to co-administer as directed.",
-    recommendation: "Safe to take together. Follow meal guidelines."
+    description: "No clinically significant pharmacokinetic interactions known. Safe to co-administer as directed.",
+    actionRequired: "Safe to take together. Follow meal guidelines."
   }
 ];
 
@@ -329,27 +329,9 @@ export const INITIAL_DEPENDENTS: DependentCareModel[] = [
     avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
     phone: "+977 9801122334",
     hasMissedAlert: true,
-    missedMedName: "Levothyroxine 50mcg",
-    missedTimeAgo: "2 hours ago",
     recentActivities: [
-      {
-        id: "act-1",
-        medName: "Amoxicillin 500mg",
-        dosage: "1 Capsule",
-        action: "took",
-        time: "Today, 08:05 AM",
-        timestamp: "08:05 AM"
-      },
-      {
-        id: "act-2",
-        medName: "Levothyroxine 50mcg",
-        dosage: "1 Tablet",
-        action: "skipped",
-        time: "Today, 02:10 PM",
-        timestamp: "02:10 PM",
-        isAlert: true,
-        alertReason: "Skipped scheduled morning dose"
-      }
+      "Amoxicillin 500mg (1 Capsule) took at 08:05 AM",
+      "Levothyroxine 50mcg (1 Tablet) skipped - Skipped scheduled morning dose"
     ]
   },
   {
@@ -360,34 +342,23 @@ export const INITIAL_DEPENDENTS: DependentCareModel[] = [
     phone: "+977 9802233445",
     hasMissedAlert: false,
     recentActivities: [
-      {
-        id: "act-3",
-        medName: "Atorvastatin 10mg",
-        dosage: "1 Tablet",
-        action: "took",
-        time: "Yesterday, 09:00 PM",
-        timestamp: "09:00 PM"
-      },
-      {
-        id: "act-4",
-        medName: "Metformin 500mg",
-        dosage: "1 Tablet",
-        action: "took",
-        time: "Today, 08:30 AM",
-        timestamp: "08:30 AM"
-      }
+      "Atorvastatin 10mg (1 Tablet) took at Yesterday, 09:00 PM",
+      "Metformin 500mg (1 Tablet) took at Today, 08:30 AM"
     ]
   }
 ];
 
 export const INITIAL_SETTINGS: MedicineSettingsModel = {
-  reminderSound: "Gentle Chime",
-  soundVolume: 85,
-  vibration: true,
-  criticalAlertsDnd: true,
+  soundEnabled: true,
+  soundType: "gentle_bell",
+  vibrationEnabled: true,
   defaultSnoozeMinutes: 10,
-  timeFormat24h: false,
-  customVoiceEnabled: false,
-  refillAlertsEnabled: true,
-  themeStyle: "warm_coral"
+  caregiverAlertsEnabled: true,
+  criticalAlertThresholdMinutes: 30,
+  familySyncEnabled: true,
+  smartRefillThresholdDays: 7,
+  pharmacyDeliveryIntegration: false,
+  highContrastMode: false,
+  elderlyModeEnabled: false,
+  offlineSyncEnabled: true
 };

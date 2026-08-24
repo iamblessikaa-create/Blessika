@@ -124,7 +124,7 @@ export const ScreenTodayDoses: React.FC<ScreenTodayDosesProps> = ({
                       <button
                         type="button"
                         onClick={() => {
-                          playMedicineTone("gentle_bell");
+                          playMedicineTone("take");
                           onQuickMarkTaken(dose.id);
                         }}
                         className="px-3 py-1.5 rounded-xl bg-[#2ECC71] hover:bg-emerald-600 active:scale-95 text-white text-xs font-black shadow-xs flex items-center gap-1 cursor-pointer transition-all"

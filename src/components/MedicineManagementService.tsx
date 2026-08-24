@@ -21,6 +21,7 @@ import { MedicineHeader } from "./medicine/MedicineHeader";
 import { MedicineNavScroll } from "./medicine/MedicineNavScroll";
 import { ScreenOverview } from "./medicine/ScreenOverview";
 import { ScreenMyMedicines } from "./medicine/ScreenMyMedicines";
+import { ScreenMedicineDetail } from "./medicine/ScreenMedicineDetail";
 import { ScreenAddMedicineWizard } from "./medicine/ScreenAddMedicineWizard";
 import { ScreenTodayDoses } from "./medicine/ScreenTodayDoses";
 import { ScreenDoseAction } from "./medicine/ScreenDoseAction";
@@ -301,14 +302,13 @@ export const MedicineManagementService: React.FC<MedicineManagementServiceProps>
     <div className="min-h-screen bg-[#FFF9F5] text-slate-900 flex flex-col antialiased">
       {/* 1. Master Header with due counters, adherence & scan trigger */}
       <MedicineHeader
-        currentTab={currentTab}
-        onNavigate={(tab) => setCurrentTab(tab)}
+        title="Medicine & Rx Manager"
+        subtitle="Track prescriptions, schedules & family adherence"
         dueNowCount={dueNowDoses.length}
         lowStockCount={lowStockMeds.length}
-        adherencePercent={adherencePercent}
         onOpenScanner={() => setIsScannerOpen(true)}
-        onOpenAddModal={handleOpenAddModal}
-        onBack={onBack}
+        onOpenAdd={handleOpenAddModal}
+        onBack={onBack || (() => setCurrentTab("overview"))}
       />
 
       {/* 2. Horizontal Scrolling Pill Menu for all 12 sections */}
@@ -341,6 +341,47 @@ export const MedicineManagementService: React.FC<MedicineManagementServiceProps>
             onDeleteMedicine={handleDeleteMedicine}
             onRefillMedicine={(med) => {
               setCurrentTab("refill_inventory");
+            }}
+            onViewMedicineDetail={(med) => {
+              setEditingMedicine(med);
+              setCurrentTab("medicine_detail");
+            }}
+            onQuickLogDose={(med) => {
+              const dose = todayDoses.find((d) => d.medicineId === med.id) || {
+                id: `dose-${Date.now()}`,
+                medicineId: med.id,
+                medicineName: `${med.name} ${med.strength}`,
+                dosage: `1 ${med.type}`,
+                type: med.type,
+                scheduledDate: new Date().toISOString().split("T")[0],
+                scheduledTime: "Now",
+                slot: "Morning",
+                status: "Pending"
+              };
+              handleOpenDoseAction(dose);
+            }}
+          />
+        )}
+
+        {currentTab === "medicine_detail" && (
+          <ScreenMedicineDetail
+            medicine={editingMedicine || medicines[0]}
+            todayDoses={todayDoses.filter((d) => d.medicineId === (editingMedicine?.id || medicines[0]?.id))}
+            onNavigate={(tab) => setCurrentTab(tab)}
+            onEditMedicine={handleEditMedicine}
+            onQuickLogDose={(med) => {
+              const dose = todayDoses.find((d) => d.medicineId === med.id) || {
+                id: `dose-${Date.now()}`,
+                medicineId: med.id,
+                medicineName: `${med.name} ${med.strength}`,
+                dosage: `1 ${med.type}`,
+                type: med.type,
+                scheduledDate: new Date().toISOString().split("T")[0],
+                scheduledTime: "Now",
+                slot: "Morning",
+                status: "Pending"
+              };
+              handleOpenDoseAction(dose);
             }}
           />
         )}
